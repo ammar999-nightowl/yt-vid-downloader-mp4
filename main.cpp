@@ -25,17 +25,17 @@ void prompt()
   while(true)
   {
   cout << "url > ";
-  cin >> url;
-  if (url.empty() || url.find_first_of(";&|`$><\n\r\"'\\"))
+  getline(cin, url);
+  if (url.empty() || url.find_first_of(";&|`$><\n\r\"'\\") != string::npos)
   {
     cout << "err : empty input or unsafe input !!\n";
     continue;
   }
-  if (url == "exit")
+ else if (url == "exit")
   {
     break;
   }
-  if (url == "help")
+ else if (url == "help")
   {
     const char* help_banner = R"(█   █ █████ █     ████    
 █░  █░█░░░░░█░    █░░░█   
@@ -50,7 +50,13 @@ cout << "type help to get this help, or :\n";
 cout << "type exit to exit this program\n";
 continue;
   }
-  cmd = "yt-dlp" + url;
+  cmd = "yt-dlp " + url;
   system(cmd.c_str());
  }
+}
+
+int main()
+{
+  prompt();
+  return 0;
 }
